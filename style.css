@@ -1,0 +1,342 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-page: #f3f8f5;
+  --bg-card: #ffffff;
+  --court-dark: #134e3a;
+  --court-mid: #1d6f52;
+  --accent-lime: #a3e635;
+  --accent-soft: #ecfccb;
+  --text-main: #182620;
+  --text-muted: #4b6157;
+  --text-ko: #5f756b;
+  --border-light: #d7e6de;
+  --shadow-card: 0 10px 25px rgba(19, 78, 58, 0.08);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top right, #e1f3ea 0%, var(--bg-page) 55%);
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+[lang="ko"] {
+  word-break: keep-all;
+}
+
+.page-wrapper {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, var(--court-dark) 0%, var(--court-mid) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 44px 36px;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(19, 78, 58, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: rgba(163, 230, 53, 0.2);
+  border: 1px solid rgba(163, 230, 53, 0.55);
+  color: #ecfccb;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.ko-hero-title {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 600;
+  color: #d9f99d;
+}
+
+.hero-intro {
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  color: #e6f4ee;
+}
+
+.ko-hero-intro {
+  margin-top: 6px;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: #c7e6d9;
+}
+
+/* Sections */
+.section {
+  margin-top: 40px;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  font-weight: 700;
+  color: var(--court-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 1.5em;
+  border-radius: 999px;
+  background-color: var(--accent-lime);
+  flex-shrink: 0;
+}
+
+.section-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ko-section-title {
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--text-ko);
+}
+
+/* 3 Emoji Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.emoji-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 26px 22px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.emoji-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(19, 78, 58, 0.12);
+}
+
+.emoji-box {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f0fdf4, var(--accent-soft));
+  border: 2px solid #d9f99d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.emoji-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  color: var(--court-dark);
+}
+
+.ko-card-title,
+.ko-step-title {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--court-mid);
+}
+
+.emoji-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.ko-text {
+  margin-top: 8px !important;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-light);
+  font-size: 0.88rem !important;
+  color: var(--text-ko) !important;
+  line-height: 1.6;
+}
+
+/* 3 Steps Guide */
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--court-dark);
+  color: var(--accent-lime);
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.step-content h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--court-dark);
+}
+
+.step-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.footer {
+  margin-top: 44px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.ko-footer {
+  margin-top: 4px !important;
+  font-size: 0.85rem;
+  color: var(--text-ko);
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .emoji-card {
+    padding: 22px 20px;
+  }
+
+  .emoji-box {
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 18px 14px 36px;
+  }
+
+  .hero {
+    padding: 32px 20px;
+    border-radius: 16px;
+  }
+
+  .hero::after {
+    inset: 8px;
+    border-radius: 10px;
+  }
+
+  .section {
+    margin-top: 28px;
+  }
+
+  .emoji-card {
+    padding: 20px 16px;
+  }
+
+  .step-item {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .step-num {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+}
